@@ -15,7 +15,7 @@ const LazyChangelogModal = lazy(() =>
 );
 
 export function Header() {
-  const { addonVersion, config, setConfig, resetConfig, auth, setAuth } = useConfig();
+  const { addonVersion, aerVersion, config, setConfig, resetConfig, auth, setAuth } = useConfig();
   const isLoggedIn = auth.authenticated;
   const [authTransitioning, setAuthTransitioning] = useState(false);
   const [shouldLoadChangelog, setShouldLoadChangelog] = useState(false);
@@ -432,10 +432,10 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setIsAboutOpen(true)}
-                    className="text-sm text-muted-foreground hover:text-foreground hover:underline shrink-0 max-w-[120px] sm:max-w-none truncate"
-                    title={`v${addonVersion}: about, source code and licenses`}
+                    className="text-sm text-muted-foreground hover:text-foreground hover:underline shrink-0 max-w-[200px] sm:max-w-none truncate"
+                    title={`v${addonVersion}${aerVersion ? ` · ${aerVersion}` : ''}: about, source code and licenses`}
                   >
-                    v{addonVersion}
+                    v{addonVersion}{aerVersion ? ` · ${aerVersion}` : ''}
                   </button>
                 </>
               )}
