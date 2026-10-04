@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later WITH AdditionRef-AIOMetadata-FSL-linking
 // Copyright (C) 2021-2026 cedya77 and AIOMetadata contributors, see NOTICE
-const { tvdbLanguageChain, pickArtwork }: any = require('../utils/tvdbLanguage');
+const { tvdbLanguageChain, pickArtwork, newestBackgroundsFirst }: any = require('../utils/tvdbLanguage');
 import { config } from 'dotenv';
 config();
 import { cacheWrapTvdbApi, stableStringify } from './getCache.js';
@@ -1189,6 +1189,7 @@ async function getSeasonExtended(seasonId: string, config: UserConfig): Promise<
 }
 
 const findArtwork = (artworks, type, lang, config) => {
+  artworks = newestBackgroundsFirst(artworks);
   if (lang === null) {
     return artworks?.find(a => a.type === type && a.language === null)?.image
       || artworks?.find(a => a.type === type)?.image;
